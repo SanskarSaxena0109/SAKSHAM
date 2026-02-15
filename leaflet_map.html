@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Areas Map - Chhattisgarh</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="leaflet_map.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Industrial Areas Map - Chhattisgarh</h1>
+            <div class="controls-panel">
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchBox"
+                        class="search-input"
+                        placeholder="Search by location name..."
+                    >
+                    <button id="clearSearchBtn" class="clear-btn">Clear</button>
+                </div>
+
+                <div class="layer-toggles">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="togglePolygons" checked>
+                        <span>Industrial Polygons</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="toggleMarkers" checked>
+                        <span>Centroid Markers</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="toggleLabels" checked>
+                        <span>Location Labels</span>
+                    </label>
+                </div>
+
+                <div class="layer-stats">
+                    <div class="stats-title">Layer Statistics</div>
+                    <div class="stats-items">
+                        <div class="stat-item">
+                            <div class="stat-label">Polygons</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="polygonStatFill"></div>
+                            </div>
+                            <div class="stat-percentage" id="polygonStat">0%</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Markers</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="markerStatFill"></div>
+                            </div>
+                            <div class="stat-percentage" id="markerStat">0%</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Labels</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="labelStatFill"></div>
+                            </div>
+                            <div class="stat-percentage" id="labelStat">0%</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Visible</div>
+                            <div class="stat-bar">
+                                <div class="stat-fill" id="visibleStatFill" style="background: #4caf50;"></div>
+                            </div>
+                            <div class="stat-percentage" id="visibleStat">0/60</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-controls">
+                        <label for="filterType" class="filter-label">Filter:</label>
+                        <select id="filterType" class="filter-select">
+                            <option value="">All Areas</option>
+                            <option value="name">By Location Name</option>
+                            <option value="id">By ID</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="filterValue"
+                            class="filter-input"
+                            placeholder="Enter filter value..."
+                        >
+                        <button id="applyFilterBtn" class="filter-btn">Apply Filter</button>
+                        <button id="clearFilterBtn" class="filter-btn clear-filter">Clear Filter</button>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <p id="featureCount">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <!-- PapaParse for CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Wellknown for WKT parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wellknown/0.5.0/wellknown.min.js"></script>
+
+    <!-- Proj4 for coordinate transformation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.1/proj4.min.js"></script>
+
+    <!-- Custom App JS -->
+    <script src="leaflet_map.js"></script>
+
+    <!-- Error logging -->
+    <script>
+        window.addEventListener('error', (event) => {
+            console.error('Global error:', event.error);
+        });
+        window.addEventListener('unhandledrejection', (event) => {
+            console.error('Unhandled promise rejection:', event.reason);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Notice</title>
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #6c757d;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 14px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin: 20px 0;
+            font-size: 26px;
+            text-align: center;
+            border-bottom: 2px solid #6c757d;
+            padding-bottom: 15px;
+        }
+
+        .metadata {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .metadata-row {
+            margin: 8px 0;
+        }
+
+        .metadata-label {
+            font-weight: bold;
+            color: #6c757d;
+            display: inline-block;
+            width: 150px;
+        }
+
+        .notice-body {
+            margin: 30px 0;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        .signature {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+        }
+
+        .official-seal {
+            text-align: center;
+            margin: 30px 0;
+            color: #6c757d;
+            font-size: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">{{ app_name }}</div>
+            <div style="font-size: 12px; color: #999;">Official Notice</div>
+        </div>
+
+        <h1>{{ notice_title }}</h1>
+
+        <div class="metadata">
+            {% if reference_number %}
+            <div class="metadata-row">
+                <span class="metadata-label">Reference Number:</span>
+                <span>{{ reference_number }}</span>
+            </div>
+            {% endif %}
+            <div class="metadata-row">
+                <span class="metadata-label">Date Issued:</span>
+                <span>{{ current_year }}</span>
+            </div>
+            {% if effective_date %}
+            <div class="metadata-row">
+                <span class="metadata-label">Effective Date:</span>
+                <span>{{ effective_date }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="notice-body">
+            {{ notice_body | safe }}
+        </div>
+
+        <div class="signature">
+            <p>Sincerely,<br>
+                <strong>{{ app_name }} Team</strong>
+            </p>
+        </div>
+
+        <div class="official-seal">
+            ━━━━━━━━━━━━━━━━━━━━<br>
+            OFFICIAL NOTICE<br>
+            ━━━━━━━━━━━━━━━━━━━━
+        </div>
+
+        <div class="footer">
+            <p>&copy; {{ current_year }} {{ app_name }}. All rights reserved.</p>
+            <p>This is an official notice. Please retain this for your records.</p>
+        </div>
+    </div>
+</body>
+
+</html>

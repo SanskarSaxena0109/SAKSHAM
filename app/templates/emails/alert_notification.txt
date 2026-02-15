@@ -1,0 +1,43 @@
+⚠️ AEGIS-X ALERT NOTIFICATION
+{{ "=" * 60 }}
+
+{{ notification_type | upper }}: {{ alert_title }}
+
+SEVERITY: {{ severity | upper }}
+{% if priority >= 80 %}🔴 HIGH PRIORITY ({{ priority }}/100){% endif %}
+
+ALERT DETAILS
+{{ "-" * 60 }}
+Alert ID:         {{ alert_id }}
+Alert Type:       {{ alert_type }}
+Raised By:        {{ raised_by }}
+Date:             {{ raised_at }}
+{% if financial_impact %}Financial Impact: ₹{{ "{:,.2f}".format(financial_impact) }}{% endif %}
+
+DESCRIPTION
+{{ "-" * 60 }}
+{{ description }}
+
+PARCEL INFORMATION
+{{ "-" * 60 }}
+Parcel ID:        {{ parcel_id }}
+{% if parcel_khasra %}Khasra No:        {{ parcel_khasra }}{% endif %}
+{% if parcel_plot %}Plot No:          {{ parcel_plot }}{% endif %}
+{% if parcel_owner %}Owner:            {{ parcel_owner }}{% endif %}
+{% if parcel_location %}Location:         {{ parcel_location }}{% endif %}
+
+{% if action_required %}
+⚡ ACTION REQUIRED
+{{ "-" * 60 }}
+{{ action_required }}
+{% endif %}
+
+{% if action_url %}
+VIEW ALERT DETAILS
+{{ action_url }}
+{% endif %}
+
+{{ "=" * 60 }}
+© {{ current_year }} AEGIS-X. All rights reserved.
+This is an automated alert notification.
+Please do not reply to this email.

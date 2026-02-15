@@ -1,0 +1,306 @@
+@import 'tailwindcss';
+
+/* SAKSHAM Color Palette
+ * Theme: Satellite Monitoring + AI Intelligence + Environmental Stewardship
+ * Primary: Emerald Green (Land/Environment)
+ * Secondary: Electric Purple (AI/Intelligence)
+ * Accent: Cyan Blue (Satellite/Tech)
+ * Background: Deep Slate (Professional/Government)
+ */
+
+@layer base {
+  body {
+    background: linear-gradient(135deg,
+        rgb(15, 23, 42) 0%,
+        /* Deep slate */
+        rgb(30, 41, 59) 50%,
+        /* Slate-800 */
+        rgb(15, 23, 42) 100%
+        /* Deep slate */
+      );
+    color: rgb(248, 250, 252);
+    min-height: 100vh;
+  }
+
+  /* Scrollbar Styling - SAKSHAM Theme */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(30, 41, 59);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,
+        rgb(16, 185, 129),
+        /* SAKSHAM Green */
+        rgb(14, 165, 233)
+        /* SAKSHAM Cyan */
+      );
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg,
+        rgb(5, 150, 105),
+        /* Deeper green */
+        rgb(2, 132, 199)
+        /* Deeper cyan */
+      );
+  }
+
+  /* Selection Color - SAKSHAM Brand */
+  ::selection {
+    background: rgba(16, 185, 129, 0.3);
+    /* SAKSHAM Green with opacity */
+    color: rgb(248, 250, 252);
+  }
+}
+
+/* Leaflet popup customization - SAKSHAM Theme */
+.leaflet-popup-content-wrapper {
+  background: linear-gradient(135deg, rgb(30, 41, 59), rgb(51, 65, 85)) !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(16, 185, 129, 0.3) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgb(30, 41, 59) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+}
+
+.leaflet-container {
+  font-family: inherit !important;
+}
+
+/* Range slider styling - SAKSHAM Theme */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg,
+      rgba(16, 185, 129, 0.3),
+      rgba(14, 165, 233, 0.3));
+  height: 6px;
+  border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  background: linear-gradient(135deg, rgb(16, 185, 129), rgb(14, 165, 233));
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+input[type="range"]:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
+}
+
+/* Animation for pulse effect - SAKSHAM Theme */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+/* Professional Shadow System */
+.shadow-card {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.shadow-elevated {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.shadow-modal {
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Minimal glows for login page only */
+.glow-saksham {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+.glow-green {
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+/* Professional accent borders */
+.border-accent-emerald {
+  border-left: 4px solid #10B981;
+}
+
+.border-accent-cyan {
+  border-left: 4px solid #06B6D4;
+}
+
+.border-accent-purple {
+  border-left: 4px solid #A855F7;
+}
+
+/* Blob animation for login background */
+@keyframes blob {
+
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Float animation for satellites */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Slow pulse for shield icon */
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* SAKSHAM Gradient Animations */
+@keyframes saksham-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-saksham-gradient {
+  background-size: 200% 200%;
+  animation: saksham-gradient 3s ease infinite;
+}
+
+/* Custom Gradient Classes for SAKSHAM */
+@layer utilities {
+  .bg-saksham-gradient {
+    background: linear-gradient(135deg,
+        rgb(16, 185, 129) 0%,
+        /* SAKSHAM Green */
+        rgb(14, 165, 233) 50%,
+        /* SAKSHAM Cyan */
+        rgb(168, 85, 247) 100%
+        /* SAKSHAM Purple */
+      );
+  }
+
+  .bg-saksham-gradient-dark {
+    background: linear-gradient(135deg,
+        rgb(5, 150, 105) 0%,
+        /* Deep Green */
+        rgb(2, 132, 199) 50%,
+        /* Deep Cyan */
+        rgb(126, 34, 206) 100%
+        /* Deep Purple */
+      );
+  }
+
+  .text-saksham-gradient {
+    background: linear-gradient(135deg,
+        rgb(16, 185, 129),
+        rgb(14, 165, 233),
+        rgb(168, 85, 247));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-saksham {
+    border-color: rgb(16, 185, 129);
+  }
+
+  /* Glow effects for SAKSHAM elements */
+  .glow-green {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  }
+
+  .glow-saksham {
+    box-shadow:
+      0 0 20px rgba(16, 185, 129, 0.3),
+      0 0 40px rgba(14, 165, 233, 0.2),
+      0 0 60px rgba(168, 85, 247, 0.1);
+  }
+}

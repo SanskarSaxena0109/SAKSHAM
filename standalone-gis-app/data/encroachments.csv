@@ -1,0 +1,11 @@
+encroach_id,type,lat,lon,severity,notes
+E001,construction,21.357,81.678,3,Unauthorized shed near boundary
+E002,dumping,21.368,81.657,2,Waste piles on plot edge
+E003,road,21.302,81.615,4,Access road cutting into plot
+E004,farming,21.294,81.580,1,Crop encroachment on buffer
+E005,construction,21.300,81.644,5,Structure beyond approved line
+E006,dumping,21.317,81.644,2,Debris on boundary
+E007,farming,21.286,81.616,1,Vegetable patch on margin
+E008,road,21.275,81.607,3,Track encroaching corner
+E009,construction,21.274,81.599,4,Wall extended 2m out
+E010,dumping,21.282,81.724,2,Construction waste dumping

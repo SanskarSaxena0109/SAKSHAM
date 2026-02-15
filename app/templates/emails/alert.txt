@@ -1,0 +1,10 @@
+{{ subject }}
+{{ "=" * subject|length }}
+
+Priority: {{ priority | upper }}
+
+{{ message }}
+
+---
+© {{ current_year }} {{ app_name }}. All rights reserved.
+This is an automated alert from {{ app_name }}.

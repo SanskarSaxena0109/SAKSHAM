@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSIDC Industrial Areas & Encroachments – Chhattisgarh</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>CSIDC Industrial Areas & Encroachments</h1>
+      <p class="subtitle">Chhattisgarh – Leaflet GIS</p>
+      <div class="controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search by location name..." autocomplete="off">
+          <button type="button" id="searchBtn">Go</button>
+        </div>
+        <button type="button" id="pickToggle" class="btn">Pick Plot Location</button>
+        <div class="layer-toggles">
+          <label><input type="checkbox" id="layerIndustrial" checked> Industrial Areas</label>
+          <label><input type="checkbox" id="layerEncroachments" checked> Encroachments</label>
+          <label><input type="checkbox" id="layerEncroachmentAreas" checked> Encroachment Areas</label>
+          <label><input type="checkbox" id="layerPicked" checked> Picked Plot</label>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section" id="sidebarDefault">
+        <h3>Info</h3>
+        <p>Click a polygon to see details. Use search to zoom to a location. Enable "Pick Plot Location" and click the map to place a point.</p>
+      </div>
+      <div class="sidebar-section hidden" id="sidebarPolygon">
+        <h3>Industrial Area</h3>
+        <dl id="polygonDetails"></dl>
+        <h4>Encroachments inside</h4>
+        <ul id="encroachList"></ul>
+      </div>
+      <div class="sidebar-section hidden" id="sidebarPick">
+        <h3>Picked Plot</h3>
+        <dl id="pickDetails"></dl>
+        <button type="button" id="exportCsv" class="btn small">Export as CSV row</button>
+      </div>
+    </aside>
+
+    <main class="map-container">
+      <div id="map"></div>
+      <div class="legend" id="legend">
+        <h4>Encroachment score (polygons &amp; areas)</h4>
+        <div class="legend-item"><span class="swatch green"></span> 0</div>
+        <div class="legend-item"><span class="swatch yellow"></span> 1–5</div>
+        <div class="legend-item"><span class="swatch orange"></span> 6–15</div>
+        <div class="legend-item"><span class="swatch red"></span> &gt;15</div>
+        <p class="legend-note">Encroachment Areas = boundary around points inside each industrial area (dashed).</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

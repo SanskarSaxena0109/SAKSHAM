@@ -1,0 +1,22 @@
+{{ app_name | upper }}
+OFFICIAL NOTICE
+
+{{ notice_title }}
+{{ "=" * notice_title|length }}
+
+{% if reference_number %}Reference Number: {{ reference_number }}{% endif %}
+Date Issued: {{ current_year }}
+{% if effective_date %}Effective Date: {{ effective_date }}{% endif %}
+
+{{ notice_body }}
+
+Sincerely,
+{{ app_name }} Team
+
+━━━━━━━━━━━━━━━━━━━━
+OFFICIAL NOTICE
+━━━━━━━━━━━━━━━━━━━━
+
+---
+© {{ current_year }} {{ app_name }}. All rights reserved.
+This is an official notice. Please retain this for your records.
